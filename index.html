@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kỹ năng giao tiếp hiệu quả cho quản lý · YCompass</title>
+<style>
+  :root{
+    --purple:#6A2EC9; --gold:#F4B400; --navy:#161B27;
+    --bg:#ffffff; --soft:#f5f2fb; --line:#e7e1f3; --muted:#6b6577;
+    --green:#1f9d63; --red:#d64545;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--navy);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px;font-size:15px}
+  .dot{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--purple),var(--gold))}
+  .toc-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--navy);white-space:nowrap}
+  .toc-btn:hover{background:var(--soft)}
+  .progress{height:4px;background:var(--line)}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--gold));transition:width .4s ease}
+
+  /* TOC drawer */
+  .toc{max-width:760px;margin:0 auto;overflow:hidden;max-height:0;transition:max-height .35s ease}
+  .toc.open{max-height:420px}
+  .toc ol{list-style:none;padding:8px 20px 16px}
+  .toc li a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--navy);font-size:15px}
+  .toc li a:hover{background:var(--soft)}
+  .toc .num{color:var(--purple);font-weight:700;margin-right:10px}
+  .toc .t{color:var(--muted);font-size:13px}
+
+  main{max-width:760px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  .hero{padding:54px 0 30px;text-align:center}
+  .kicker{display:inline-block;background:var(--soft);color:var(--purple);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:34px;line-height:1.2;letter-spacing:-.5px;margin-bottom:14px}
+  .hero h1 span{background:linear-gradient(120deg,var(--purple),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:17px;max-width:520px;margin:0 auto 22px}
+  .meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:14px}
+  .meta b{color:var(--navy)}
+
+  /* Lessons */
+  .lesson{padding:38px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;color:var(--purple);font-weight:700;font-size:13px;letter-spacing:.5px;margin-bottom:8px}
+  .lesson h2{font-size:25px;letter-spacing:-.3px;margin-bottom:14px}
+  .lesson p{margin-bottom:14px;font-size:16.5px}
+  .lesson ul.bul{margin:0 0 14px 0;padding-left:4px;list-style:none}
+  .lesson ul.bul li{position:relative;padding-left:26px;margin-bottom:9px;font-size:16px}
+  .lesson ul.bul li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+  .quote{background:var(--soft);border-left:4px solid var(--purple);border-radius:0 10px 10px 0;padding:16px 18px;margin:18px 0;font-style:italic;color:#3a3450}
+  .quote b{display:block;font-style:normal;font-size:13px;color:var(--purple);margin-top:8px}
+
+  /* Flip card */
+  .flip{perspective:1200px;margin:20px 0}
+  .flip-inner{position:relative;width:100%;min-height:170px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+  .face .h{font-weight:800;font-size:17px;margin-bottom:8px}
+  .front{background:#fff;border:1.5px solid var(--line)}
+  .front .hint{margin-top:auto;color:var(--muted);font-size:13px}
+  .back{background:linear-gradient(135deg,#241147,#3a1d6e);color:#fff;transform:rotateY(180deg)}
+
+  /* Quiz */
+  .quiz{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px;margin:22px 0}
+  .quiz .q{font-weight:700;margin-bottom:14px;font-size:16.5px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:15.5px;cursor:pointer;transition:.15s;color:var(--navy)}
+  .opt:hover{border-color:var(--purple);background:var(--soft)}
+  .opt.correct{border-color:var(--green);background:#eafaf1}
+  .opt.wrong{border-color:var(--red);background:#fdeaea}
+  .fb{margin-top:6px;font-size:15px;padding:12px 14px;border-radius:10px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:#eafaf1;color:#137a4a}
+  .fb.no{background:#fdeaea;color:#b33636}
+
+  /* Tabs / stepper */
+  .tabs{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+  .tabnav{display:flex;background:var(--soft)}
+  .tabnav button{flex:1;border:0;background:transparent;padding:12px 8px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+  .tabnav button.active{color:var(--purple);background:#fff;border-bottom-color:var(--purple)}
+  .tabpane{display:none;padding:20px}
+  .tabpane.active{display:block}
+  .tabpane h4{font-size:17px;margin-bottom:8px;color:var(--purple)}
+  .tabpane .ex{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14.5px}
+
+  /* Classification game */
+  .game{border:1.5px solid var(--line);border-radius:14px;padding:20px;margin:22px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:14.5px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--purple)}
+  .chip.s{border-color:var(--green);background:#eafaf1}
+  .chip.b{border-color:var(--gold);background:#fff7e0}
+  .chip.i{border-color:var(--purple);background:var(--soft)}
+  .chip.done{opacity:.55;cursor:default}
+  .gtask{font-size:14px;color:var(--muted);margin-bottom:6px}
+  .gscore{font-weight:700;margin-top:8px;color:var(--purple)}
+
+  /* Carousel */
+  .carousel{margin:22px 0}
+  .ctrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;scrollbar-width:thin}
+  .card{scroll-snap-align:start;min-width:100%;border:1.5px solid var(--line);border-radius:14px;padding:20px}
+  .card .who{font-weight:800;color:var(--purple);margin-bottom:6px}
+  .card .bad{color:var(--red);font-size:14.5px;margin:8px 0}
+  .card .good{color:var(--green);font-size:14.5px;margin-top:8px}
+  .cnav{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .cdot{width:9px;height:9px;border-radius:50%;background:var(--line);border:0;cursor:pointer}
+  .cdot.active{background:var(--purple)}
+
+  /* Checklist */
+  .check{border:1.5px solid var(--line);border-radius:14px;padding:8px 20px;margin:22px 0}
+  .check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15.5px}
+  .check label:last-child{border-bottom:0}
+  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--purple);flex:none}
+  .check input:checked + span{color:var(--muted);text-decoration:line-through}
+
+  /* Next button */
+  .next{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px}
+  .next:hover{background:var(--purple)}
+  .next.gold{background:var(--gold);color:var(--navy)}
+
+  .keypts{background:linear-gradient(135deg,#241147,#3a1d6e);color:#fff;border-radius:16px;padding:24px;margin:18px 0}
+  .keypts h3{margin-bottom:12px}
+  .keypts li{list-style:none;padding-left:26px;position:relative;margin-bottom:10px;font-size:15.5px}
+  .keypts li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+
+  footer{border-top:1px solid var(--line);padding:34px 20px 60px;text-align:center;color:var(--muted);font-size:14px}
+  footer b{color:var(--purple)}
+  @media(max-width:560px){.hero h1{font-size:27px}.lesson h2{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> YCompass · Học viện Quản lý</div>
+    <button class="toc-btn" id="tocBtn">☰ Mục lục · <span id="pct">0%</span></button>
+  </div>
+  <div class="progress"><i id="pbar"></i></div>
+  <nav class="toc" id="toc">
+    <ol>
+      <li><a href="#bai1"><span><span class="num">1</span>Giao tiếp — đòn bẩy của quản lý</span><span class="t">4 phút</span></a></li>
+      <li><a href="#bai2"><span><span class="num">2</span>Lắng nghe chủ động (3 cấp độ)</span><span class="t">5 phút</span></a></li>
+      <li><a href="#bai3"><span><span class="num">3</span>Phản hồi bằng mô hình SBI</span><span class="t">6 phút</span></a></li>
+      <li><a href="#bai4"><span><span class="num">4</span>Hội thoại khó & xử lý xung đột</span><span class="t">5 phút</span></a></li>
+      <li><a href="#bai5"><span><span class="num">5</span>Thực chiến + Tổng kết</span><span class="t">4 phút</span></a></li>
+      <li><a href="shannon-weaver.html"><span><span class="num">★</span>Chuyên đề: Mô hình Shannon–Weaver</span><span class="t">7 phút</span></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="kicker">🎮 Bài giảng tương tác · ~24 phút</span>
+    <h1>Kỹ năng <span>giao tiếp hiệu quả</span><br>cho quản lý</h1>
+    <p>Một người quản lý giỏi không phải người nói nhiều nhất — mà là người khiến đội ngũ hiểu đúng, tin tưởng và hành động.</p>
+    <div class="meta">
+      <span>👥 <b>Quản lý mới & cấp trung</b></span>
+      <span>📚 <b>5 bài học</b></span>
+      <span>✍️ <b>YCompass</b></span>
+    </div>
+  </section>
+
+  <!-- BÀI 1 -->
+  <section class="lesson" id="bai1">
+    <span class="tag">BÀI 1 / 5</span>
+    <h2>Giao tiếp — đòn bẩy lớn nhất của quản lý</h2>
+    <p>Khi bạn lên làm quản lý, kết quả không còn đến từ tay bạn, mà từ cách bạn <b>truyền đạt, kết nối và tạo ảnh hưởng</b> tới người khác. Giao tiếp kém khiến mục tiêu rõ ràng vẫn bị làm sai.</p>
+    <ul class="bul">
+      <li><b>Rõ ràng</b> — người nghe hiểu đúng điều bạn muốn, không phải đoán.</li>
+      <li><b>Hai chiều</b> — bạn nói để được hiểu, và lắng nghe để hiểu người khác.</li>
+      <li><b>Đúng cảm xúc</b> — chọn thời điểm, giọng điệu và kênh phù hợp.</li>
+    </ul>
+
+    <div class="flip" id="flip1" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="face front">
+          <div class="h">🔄 Chạm để lật thẻ</div>
+          <div>“Tôi đã nói rõ ràng rồi mà sao team vẫn làm sai?”</div>
+          <div class="hint">Xem điều khác biệt giữa <i>đã nói</i> và <i>được hiểu</i> →</div>
+        </div>
+        <div class="face back">
+          <div class="h">✨ Sự thật</div>
+          <div>“Đã nói” không bằng “được hiểu”. Quản lý giỏi kiểm chứng lại: <i>“Để chắc mình hiểu giống nhau, em tóm tắt lại giúp anh nhé?”</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Vấn đề lớn nhất trong giao tiếp là ảo tưởng rằng nó đã diễn ra.”
+      <b>— George Bernard Shaw</b>
+    </div>
+
+    <div class="quiz" data-correct="1">
+      <div class="q">Đâu là dấu hiệu của giao tiếp quản lý hiệu quả?</div>
+      <button class="opt" data-i="0">Nói càng nhiều, càng chi tiết càng tốt</button>
+      <button class="opt" data-i="1">Người nghe hiểu đúng và biết phải làm gì tiếp theo</button>
+      <button class="opt" data-i="2">Luôn dùng email để có bằng chứng</button>
+      <div class="fb ok">🎉 Chính xác! Hiệu quả đo bằng <b>kết quả người nghe nhận được</b>, không phải lượng thông tin bạn phát ra.</div>
+      <div class="fb no">Chưa đúng. Hiệu quả không nằm ở lượng nói hay kênh, mà ở việc người nghe <b>hiểu đúng và hành động đúng</b>.</div>
+    </div>
+
+    <a class="next" href="#bai2">Bài tiếp theo: Lắng nghe chủ động →</a>
+  </section>
+
+  <!-- BÀI 2 -->
+  <section class="lesson" id="bai2">
+    <span class="tag">BÀI 2 / 5</span>
+    <h2>Lắng nghe chủ động — 3 cấp độ</h2>
+    <p>Đa số quản lý nghe để <i>phản hồi</i>, không phải để <i>hiểu</i>. Hãy xem bạn đang nghe ở cấp độ nào:</p>
+
+    <div class="tabs" id="tabs2">
+      <div class="tabnav">
+        <button class="active" data-p="0">① Nghe nửa vời</button>
+        <button data-p="1">② Nghe nội dung</button>
+        <button data-p="2">③ Nghe thấu cảm</button>
+      </div>
+      <div class="tabpane active">
+        <h4>① Nghe nửa vời</h4>
+        <p style="margin:0">Vừa nghe vừa làm việc khác, đầu đã nghĩ sẵn câu trả lời. Nhân viên cảm thấy không được tôn trọng và sẽ ngại chia sẻ.</p>
+        <div class="ex">❌ “Ừ ừ, rồi sao nữa…” (mắt vẫn nhìn màn hình)</div>
+      </div>
+      <div class="tabpane">
+        <h4>② Nghe nội dung</h4>
+        <p style="margin:0">Tập trung nắm đúng thông tin, nhắc lại để xác nhận. Tốt cho việc giao – nhận nhiệm vụ.</p>
+        <div class="ex">✅ “Ý em là deadline cần lùi sang thứ Sáu, đúng không?”</div>
+      </div>
+      <div class="tabpane">
+        <h4>③ Nghe thấu cảm</h4>
+        <p style="margin:0">Nghe cả cảm xúc và điều chưa nói thành lời. Đây là cấp độ tạo niềm tin sâu nhất.</p>
+        <div class="ex">✅ “Anh cảm nhận em đang khá áp lực. Điều gì khiến em lo nhất lúc này?”</div>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Chúng ta có hai tai và một miệng để nghe nhiều gấp đôi nói.”
+      <b>— Epictetus</b>
+    </div>
+
+    <div class="quiz" data-correct="2">
+      <div class="q">Nhân viên nói: “Em thấy quá tải, không theo kịp deadline.” Phản hồi nào thể hiện lắng nghe thấu cảm?</div>
+      <button class="opt" data-i="0">“Ai cũng bận cả, cố lên em.”</button>
+      <button class="opt" data-i="1">“Vậy em làm nhanh hơn đi.”</button>
+      <button class="opt" data-i="2">“Anh nghe em đang thấy quá tải. Cụ thể phần nào đang nặng nhất với em?”</button>
+      <div class="fb ok">🎉 Đúng! Bạn vừa <b>phản chiếu cảm xúc</b> rồi <b>đặt câu hỏi mở</b> để hiểu gốc rễ — chứ không vội phán xét.</div>
+      <div class="fb no">Chưa tối ưu. Câu này gạt bỏ cảm xúc của nhân viên. Hãy phản chiếu lại rồi hỏi để hiểu sâu hơn.</div>
+    </div>
+
+    <a class="next" href="#bai3">Bài tiếp theo: Phản hồi bằng SBI →</a>
+  </section>
+
+  <!-- BÀI 3 -->
+  <section class="lesson" id="bai3">
+    <span class="tag">BÀI 3 / 5</span>
+    <h2>Phản hồi bằng mô hình SBI</h2>
+    <p>Góp ý chung chung kiểu “em làm chưa tốt” khiến người nghe phòng thủ. Mô hình <b>SBI</b> giúp phản hồi cụ thể, khách quan và dễ tiếp nhận:</p>
+    <ul class="bul">
+      <li><b>S — Situation (Tình huống):</b> nêu rõ bối cảnh, thời điểm cụ thể.</li>
+      <li><b>B — Behavior (Hành vi):</b> mô tả việc đã thấy, không gán nhãn tính cách.</li>
+      <li><b>I — Impact (Tác động):</b> nói tác động của hành vi tới công việc/đội nhóm.</li>
+    </ul>
+
+    <div class="quote">
+      Ví dụ SBI: “Trong cuộc họp khách hàng sáng nay <b>(S)</b>, em ngắt lời khách 3 lần <b>(B)</b>, khiến họ có vẻ khó chịu và mình mất điểm tin cậy <b>(I)</b>.”
+    </div>
+
+    <!-- Classification game -->
+    <div class="game" id="game3">
+      <b>🎯 Trò chơi: Phân loại câu nói vào đúng S / B / I</b>
+      <div class="gtask">Chạm vào từng câu để gán nhãn — chạm lại để đổi. Mục tiêu: gán đúng cả 3.</div>
+      <div class="chips">
+        <button class="chip" data-ans="s">“Ở buổi review sprint chiều qua…”</button>
+        <button class="chip" data-ans="b">“…em trình bày thiếu phần rủi ro…”</button>
+        <button class="chip" data-ans="i">“…nên cả nhóm bị động khi sếp hỏi.”</button>
+      </div>
+      <div class="gscore" id="gscore3"></div>
+    </div>
+
+    <div class="quiz" data-correct="0">
+      <div class="q">Câu phản hồi nào đúng tinh thần SBI nhất?</div>
+      <button class="opt" data-i="0">“Báo cáo gửi tối qua thiếu phần số liệu quý 2, nên sếp lớn không duyệt được sáng nay.”</button>
+      <button class="opt" data-i="1">“Em lúc nào cũng cẩu thả.”</button>
+      <button class="opt" data-i="2">“Em cần chuyên nghiệp hơn.”</button>
+      <div class="fb ok">🎉 Chuẩn SBI! Có tình huống (báo cáo tối qua), hành vi (thiếu số liệu quý 2) và tác động (không được duyệt) — cụ thể, không gán nhãn.</div>
+      <div class="fb no">Chưa đúng. Câu này gán nhãn tính cách (“cẩu thả”, “thiếu chuyên nghiệp”) thay vì mô tả hành vi cụ thể và tác động.</div>
+    </div>
+
+    <a class="next" href="#bai4">Bài tiếp theo: Hội thoại khó →</a>
+  </section>
+
+  <!-- BÀI 4 -->
+  <section class="lesson" id="bai4">
+    <span class="tag">BÀI 4 / 5</span>
+    <h2>Hội thoại khó & xử lý xung đột</h2>
+    <p>Những cuộc trò chuyện khó — phê bình, từ chối, hòa giải — là phép thử thật sự của quản lý. Nguyên tắc vàng: <b>cứng với vấn đề, mềm với con người.</b></p>
+    <ul class="bul">
+      <li><b>Chuẩn bị trước:</b> rõ mục tiêu cuộc nói chuyện, chọn nơi riêng tư.</li>
+      <li><b>Dùng “tôi” thay vì “anh/em”:</b> “Tôi lo lắng khi…” thay vì “Em luôn…”.</li>
+      <li><b>Tách sự việc khỏi con người:</b> phê bình hành vi, không hạ thấp nhân cách.</li>
+    </ul>
+
+    <div class="carousel" id="car4">
+      <div class="ctrack" id="ctrack4">
+        <div class="card">
+          <div class="who">Tình huống 1 · Nhân viên trễ deadline lặp lại</div>
+          <div class="bad">❌ “Sao em cứ trễ hoài vậy? Vô trách nhiệm quá.”</div>
+          <div class="good">✅ “Đây là lần thứ ba dự án trễ hạn (S–B). Nó ảnh hưởng cả team (I). Mình cùng tìm xem vướng ở đâu nhé?”</div>
+        </div>
+        <div class="card">
+          <div class="who">Tình huống 2 · Hai thành viên mâu thuẫn</div>
+          <div class="bad">❌ “Hai đứa tự giải quyết đi, tôi bận lắm.”</div>
+          <div class="good">✅ Gặp riêng từng người để nghe, rồi ngồi chung: “Mục tiêu chung của mình là gì? Mỗi người cần gì để hợp tác tốt hơn?”</div>
+        </div>
+        <div class="card">
+          <div class="who">Tình huống 3 · Từ chối đề xuất tăng lương</div>
+          <div class="bad">❌ “Không được đâu, công ty đang khó.”</div>
+          <div class="good">✅ “Anh đánh giá cao đóng góp của em. Hiện chưa thể duyệt vì [lý do], nhưng đây là 2 điều cụ thể để mình bàn lại trong quý tới.”</div>
+        </div>
+      </div>
+      <div class="cnav" id="cnav4"></div>
+    </div>
+
+    <div class="quiz" data-correct="1">
+      <div class="q">Trong hội thoại khó, cách mở đầu nào giúp hạ thấp phòng thủ của đối phương?</div>
+      <button class="opt" data-i="0">“Em luôn làm hỏng việc của cả nhóm.”</button>
+      <button class="opt" data-i="1">“Tôi muốn trao đổi thẳng thắn vì tôi tin em làm được tốt hơn.”</button>
+      <button class="opt" data-i="2">“Ai cũng phàn nàn về em đấy.”</button>
+      <div class="fb ok">🎉 Đúng! Câu “tôi…” thể hiện thiện chí và niềm tin, giúp đối phương lắng nghe thay vì phản kháng.</div>
+      <div class="fb no">Chưa đúng. Câu gán nhãn (“luôn làm hỏng”) hoặc mượn lời người khác (“ai cũng phàn nàn”) làm tăng phòng thủ.</div>
+    </div>
+
+    <a class="next" href="#bai5">Bài cuối: Thực chiến + Tổng kết →</a>
+  </section>
+
+  <!-- BÀI 5 -->
+  <section class="lesson" id="bai5">
+    <span class="tag">BÀI 5 / 5</span>
+    <h2>Thực chiến & Tổng kết</h2>
+    <p>Trước mỗi cuộc trao đổi quan trọng, hãy chạy nhanh checklist này để giao tiếp gọn, rõ và thiện chí:</p>
+
+    <div class="check">
+      <label><input type="checkbox"><span>Tôi đã xác định <b>mục tiêu</b> của cuộc trao đổi (muốn người nghe hiểu/làm gì)?</span></label>
+      <label><input type="checkbox"><span>Tôi chọn <b>đúng kênh & thời điểm</b> (gặp riêng, gọi, hay nhắn)?</span></label>
+      <label><input type="checkbox"><span>Tôi sẽ <b>lắng nghe</b> trước khi kết luận?</span></label>
+      <label><input type="checkbox"><span>Phản hồi của tôi theo <b>SBI</b> — cụ thể, không gán nhãn?</span></label>
+      <label><input type="checkbox"><span>Tôi <b>kiểm chứng</b> lại để chắc hai bên hiểu giống nhau?</span></label>
+    </div>
+
+    <div class="keypts">
+      <h3>📌 5 điều cần nhớ</h3>
+      <li>“Đã nói” không bằng “được hiểu” — luôn kiểm chứng lại.</li>
+      <li>Lắng nghe thấu cảm tạo niềm tin nhanh nhất.</li>
+      <li>Phản hồi theo SBI: Tình huống – Hành vi – Tác động.</li>
+      <li>Hội thoại khó: cứng với vấn đề, mềm với con người.</li>
+      <li>Dùng “tôi” thay vì “anh/em” để giảm phòng thủ.</li>
+    </div>
+
+    <p style="text-align:center;color:var(--muted);margin-top:24px">🎓 Bạn đã hoàn thành khóa học!<br>Hãy chọn <b>một kỹ năng</b> để luyện tập ngay trong tuần này.</p>
+
+    <p style="text-align:center;margin-top:18px">
+      <a class="next gold" href="shannon-weaver.html">★ Học tiếp chuyên đề: Mô hình Shannon–Weaver →</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  Bài giảng tương tác · <b>YCompass</b> — Tư vấn & Đào tạo Nhân sự · ycompass.vn
+</footer>
+
+<script>
+  // TOC toggle
+  const tocBtn=document.getElementById('tocBtn'), toc=document.getElementById('toc');
+  tocBtn.onclick=()=>toc.classList.toggle('open');
+  toc.querySelectorAll('a').forEach(a=>a.onclick=()=>toc.classList.remove('open'));
+
+  // Quiz logic
+  document.querySelectorAll('.quiz').forEach(q=>{
+    const correct=+q.dataset.correct;
+    const ok=q.querySelector('.fb.ok'), no=q.querySelector('.fb.no');
+    q.querySelectorAll('.opt').forEach(opt=>{
+      opt.onclick=()=>{
+        q.querySelectorAll('.opt').forEach(o=>o.disabled=true);
+        if(+opt.dataset.i===correct){opt.classList.add('correct');ok.classList.add('show');}
+        else{opt.classList.add('wrong');no.classList.add('show');
+          q.querySelectorAll('.opt')[correct].classList.add('correct');}
+        updateProgress();
+      };
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.tabs').forEach(t=>{
+    const btns=t.querySelectorAll('.tabnav button'), panes=t.querySelectorAll('.tabpane');
+    btns.forEach(b=>b.onclick=()=>{
+      btns.forEach(x=>x.classList.remove('active'));
+      panes.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); panes[+b.dataset.p].classList.add('active');
+    });
+  });
+
+  // Classification game
+  const labels={s:'S · Tình huống',b:'B · Hành vi',i:'I · Tác động'};
+  const order=['s','b','i'];
+  document.querySelectorAll('#game3 .chip').forEach(chip=>{
+    let state=-1;
+    chip.onclick=()=>{
+      if(chip.classList.contains('done'))return;
+      state=(state+1)%order.length;
+      chip.classList.remove('s','b','i');
+      chip.classList.add(order[state]);
+      const txt=chip.textContent.replace(/^\[.*?\]\s*/,'');
+      chip.dataset.label=order[state];
+      checkGame();
+    };
+  });
+  function checkGame(){
+    const chips=document.querySelectorAll('#game3 .chip');
+    let right=0, answered=0;
+    chips.forEach(c=>{ if(c.dataset.label){answered++; if(c.dataset.label===c.dataset.ans)right++;} });
+    const el=document.getElementById('gscore3');
+    if(answered<chips.length){el.textContent='Đã gán '+answered+'/'+chips.length+' câu…';}
+    else if(right===chips.length){el.textContent='🎉 Hoàn hảo! Bạn đã phân loại đúng cả S – B – I.';
+      chips.forEach(c=>c.classList.add('done')); updateProgress();}
+    else{el.textContent='Đúng '+right+'/'+chips.length+'. Thử lại nhé — chạm để đổi nhãn.';}
+  }
+
+  // Carousel dots
+  const track=document.getElementById('ctrack4'), nav=document.getElementById('cnav4');
+  const cards=track.querySelectorAll('.card');
+  cards.forEach((c,i)=>{
+    const d=document.createElement('button'); d.className='cdot'+(i===0?' active':'');
+    d.onclick=()=>track.scrollTo({left:track.clientWidth*i,behavior:'smooth'});
+    nav.appendChild(d);
+  });
+  track.addEventListener('scroll',()=>{
+    const i=Math.round(track.scrollLeft/track.clientWidth);
+    nav.querySelectorAll('.cdot').forEach((d,j)=>d.classList.toggle('active',j===i));
+  });
+
+  // Progress
+  const pbar=document.getElementById('pbar'), pct=document.getElementById('pct');
+  function updateProgress(){
+    const quizzes=document.querySelectorAll('.quiz').length;
+    const quizDone=document.querySelectorAll('.fb.show').length;
+    const gameDone=document.querySelector('#game3 .chip.done')?1:0;
+    const inter=(quizDone+gameDone)/(quizzes+1);
+    let base=Math.round(inter*65);
+    const sc=window.scrollY/(document.body.scrollHeight-window.innerHeight);
+    let scroll=Math.round(Math.min(sc,1)*35);
+    const p=Math.min(base+scroll,100);
+    pbar.style.width=p+'%'; pct.textContent=p+'%';
+  }
+  window.addEventListener('scroll',updateProgress);
+  updateProgress();
+</script>
+</body>
+</html>
