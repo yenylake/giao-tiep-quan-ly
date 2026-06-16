@@ -66,6 +66,13 @@
   .legend b{background:var(--purple);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
   @media(max-width:480px){.legend{grid-template-columns:1fr}}
 
+  /* Top model banner */
+  .modelbanner{padding:24px 0 2px;text-align:center}
+  .modelbanner svg{width:100%;max-width:640px;height:auto}
+  .modelbanner .cap{color:var(--muted);font-size:13px;margin-top:4px}
+  .mb-lbl{font-weight:800;fill:var(--navy);font-family:inherit}
+  .mb-sub{font-weight:700;fill:var(--navy);font-family:inherit}
+
   /* SVG flow diagram */
   .svgwrap{width:100%;height:auto;display:block}
   svg .node{cursor:pointer}
@@ -130,6 +137,42 @@
 </header>
 
 <main>
+  <section class="modelbanner">
+    <svg viewBox="0 0 820 372" role="img" aria-label="Mô hình giao tiếp: Mã hóa - Nhiễu - Giải mã">
+      <defs>
+        <g id="head">
+          <path fill="#7ED321" d="M150,40 C110,40 78,70 74,118 C71,150 78,180 90,210 C98,232 96,250 110,262 C120,270 140,272 156,272 C184,272 196,258 196,236 C196,222 200,214 210,210 C222,205 226,194 224,182 C236,178 242,166 236,152 C244,142 244,130 234,122 C232,92 214,52 178,44 C168,41 159,40 150,40 Z"/>
+          <path fill="#ffffff" d="M126,86 C120,74 136,64 150,70 C158,60 178,64 180,80 C192,82 194,98 182,104 C186,116 172,122 162,116 C154,124 138,122 134,112 C122,110 116,96 126,86 Z"/>
+        </g>
+      </defs>
+
+      <!-- Heads -->
+      <use href="#head"/>
+      <use href="#head" transform="translate(820,0) scale(-1,1)"/>
+
+      <!-- Head labels -->
+      <text class="mb-lbl" x="151" y="100" text-anchor="middle" font-size="23">MÃ HÓA</text>
+      <text class="mb-lbl" x="669" y="100" text-anchor="middle" font-size="23">GIẢI MÃ</text>
+
+      <!-- Sender / Receiver under heads -->
+      <text class="mb-sub" x="150" y="324" text-anchor="middle" font-size="16">Người gửi /</text>
+      <text class="mb-sub" x="150" y="344" text-anchor="middle" font-size="16">Người nhận</text>
+      <text class="mb-sub" x="670" y="324" text-anchor="middle" font-size="16">Người gửi /</text>
+      <text class="mb-sub" x="670" y="344" text-anchor="middle" font-size="16">Người nhận</text>
+
+      <!-- Noise lightning bolt -->
+      <path fill="#F4C20D" d="M424,128 L390,206 L414,206 L402,256 L448,182 L422,182 L440,128 Z"/>
+      <text class="mb-lbl" x="410" y="288" text-anchor="middle" font-size="26">NHIỄU</text>
+
+      <!-- Channel / message / feedback arrow -->
+      <text class="mb-lbl" x="410" y="322" text-anchor="middle" font-size="18">Kênh Thông điệp / Phản hồi</text>
+      <line x1="320" y1="338" x2="500" y2="338" stroke="#2BA8E0" stroke-width="7"/>
+      <polygon points="300,338 320,327 320,349" fill="#2BA8E0"/>
+      <polygon points="520,338 500,327 500,349" fill="#2BA8E0"/>
+    </svg>
+    <div class="cap">Mô hình giao tiếp hai chiều: ý tưởng được <b>mã hóa</b> → truyền qua <b>kênh</b> (chịu tác động của <b>nhiễu</b>) → được <b>giải mã</b> ở đầu kia.</div>
+  </section>
+
   <section class="hero">
     <span class="kicker">🧩 Chuyên đề · Mô hình giao tiếp</span>
     <h1>Mô hình truyền thông<br><span>Shannon – Weaver</span></h1>
